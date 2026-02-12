@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Karthick 💖</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff0f5;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.header {
+  background: #ff4081;
+  color: white;
+  padding: 15px;
+  font-size: 22px;
+}
+
+.page {
+  display: none;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  background: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.task {
+  background: #ffe6ee;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+input[type="text"], input[type="password"], textarea, select {
+  width: 80%;
+  padding: 8px;
+  margin: 10px 0;
+}
+
+img {
+  max-width: 200px;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+/* Emoji rain */
+.emoji {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">💖 A Special Surprise for My Karthick 💖</div>
+
+<!-- Background Music -->
+<audio id="bgm" src="neruppa_iruppan.mp3" loop></audio>
+
+<script>
+// Start background music
+document.addEventListener("DOMContentLoaded", ()=>{
+  document.getElementById("bgm").play().catch(()=>{});
+});
+
+// Emoji Rain
+setInterval(function(){
+  let e = document.createElement("div");
+  e.className = "emoji";
+  e.innerHTML = "💖";
+  e.style.left = Math.random()*100 + "vw";
+  e.style.animationDuration = (Math.random()*3+2) + "s";
+  document.body.appendChild(e);
+  setTimeout(()=>{e.remove()},5000);
+}, 300);
+</script>
+
+<!-- PAGE 0 - PASSWORD LOCK -->
+<div id="lock" class="page active">
+<h2>Enter Password to Open 💖</h2>
+<input type="password" id="pwd" placeholder="Enter password here"><br>
+<button onclick="checkPassword()">Unlock</button>
+<p id="pwdmsg" style="color:red;"></p>
+<p>hint:the word i call you regularly with that type 123 without gap"</p>
+
+<script>
+function checkPassword(){
+  let p = document.getElementById("pwd").value;
+  if(p.toLowerCase() === "ammu123"){
+    document.getElementById("lock").classList.remove("active");
+    document.getElementById("p1").classList.add("active");
+  } else {
+    document.getElementById("pwdmsg").innerText = "Incorrect password 😢 Try again!";
+  }
+}
+</script>
+</div>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page">
+<h2>Welcome to Our Love World 💖</h2>
+<p>Hello My Dear Karthick,<br>
+This is a small digital world created only for YOU by your Ammu.<br>
+Every page has my feelings, my memories, my love and my craziness for you.<br>
+I want you to smile, laugh, think, remember and feel how much you mean to me.</p>
+
+<div class="task"><b>Fun Question:</b><br>Who loves more – You or Me? 😜</div>
+
+<input type="text" id="a1" placeholder="Your answer here">
+<button onclick="nextPage('p2')">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+<h2>Our Beautiful Journey</h2>
+<p>From two strangers to two inseparable souls – that is our story.<br>
+We talked, we laughed, we fought, we cried, we loved.<br>
+VPR Theater, May 18 – our first kiss and happy memories.<br>
+No matter how far we are, our hearts are together.</p>
+
+<div class="task"><b>Mini Game:</b><br>Type: "I am lucky to have Ammu in my life."</div>
+
+<input type="text" id="a2" placeholder="Type sentence exactly">
+<button onclick="nextPage('p3')">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+<h2>Memory Lane</h2>
+<p>Do you remember our first chat, call, or silly fight? Every moment is precious.</p>
+
+<div class="task"><b>Challenge:</b> Name 3 places we went together</div>
+
+<input type="text" id="a3" placeholder="Enter 3 places">
+<button onclick="nextPage('p4')">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page">
+<h2>How Well Do You Know Us?</h2>
+
+<div class="task">
+1. What is our first kiss place?<br>
+<input type="text" id="q1" placeholder="Your answer">
+</div>
+
+<div class="task">
+2. Where did we meet for first happy memory?<br>
+<input type="text" id="q2" placeholder="Your answer">
+</div>
+
+<div class="task">
+3. Nickname I use most for you?<br>
+<input type="text" id="q3" placeholder="Your answer">
+</div>
+
+<div class="task">
+4. My favorite color?<br>
+<select id="q4">
+<option value="">Select</option>
+<option value="Pink">Pink</option>
+<option value="Red">Red</option>
+<option value="Blue">Blue</option>
+<option value="White">White</option>
+</select>
+</div>
+
+<button onclick="nextPage('p5')">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="p5" class="page">
+<h2>Mission Impress Ammu</h2>
+<div class="task">Send me a selfie right now (imaginary challenge 😄)</div>
+<div class="task">Text me: "I miss you Ammu"</div>
+<div class="task">msg me and say one cute line</div>
+<input type="text" id="a5" placeholder="Write DONE when completed">
+<button onclick="nextPage('p6')">Next</button>
+</div>
+
+<!-- PAGE 6 -->
+<div id="p6" class="page">
+<h2>Truth Time 🤭</h2>
+
+<div class="task">Do you really miss me?</div>
+<input type="text" id="a6" placeholder="Your answer">
+
+<div class="task">What is your favorite thing about me?</div>
+<input type="text" id="a6b" placeholder="Your answer">
+
+<div class="task">When did you realize you love me?</div>
+<input type="text" id="a6c" placeholder="Your answer">
+
+<button onclick="nextPage('p7')">Next</button>
+</div>
+
+<!-- PAGE 7 -->
+<div id="p7" class="page">
+<h2>Dare Challenge</h2>
+<div class="task">Send me a video saying: "I love you Ammu more than anything."</div>
+<input type="text" id="a7" placeholder="Write DONE when completed">
+<button onclick="nextPage('p8')">Next</button>
+</div>
+
+<!-- PAGE 8 -->
+<div id="p8" class="page">
+<h2>Make Ammu Smile</h2>
+<div class="task">Write 5 compliments about me</div>
+<textarea id="a8" placeholder="Write here"></textarea>
+<button onclick="nextPage('p9')">Next</button>
+</div>
+
+<!-- PAGE 9 -->
+<div id="p9" class="page">
+<h2>Special Names Only For You</h2>
+<p>Chellam<br>Ammu<br>Mama<br>Purusha</p>
+
+<div class="task">Which nickname do you like most?</div>
+<input type="text" id="a9" placeholder="Write nickname">
+<button onclick="nextPage('p10')">Next</button>
+</div>
+
+<!-- PAGE 10 -->
+<div id="p10" class="page">
+<h2>Memory Capture</h2>
+<p>Upload a photo of us:</p>
+
+<input type="file" id="photoInput" accept="image/*"><br>
+<img id="photoDisplay" src="" alt="Uploaded photo">
+
+<script>
+document.getElementById("photoInput").addEventListener("change", function(e){
+const file = e.target.files[0];
+if(file){
+const reader = new FileReader();
+reader.onload = function(e){
+document.getElementById("photoDisplay").src = e.target.result;
+}
+reader.readAsDataURL(file);
+}
+});
+</script>
+
+<button onclick="nextPage('p11')">Next</button>
+</div>
+
+<!-- PAGE 11 -->
+<div id="p11" class="page">
+<h2>Laugh With Me</h2>
+<div class="task">“If loving you is a job, I want lifetime salary without leave!” 😄</div>
+<input type="text" id="a11" placeholder="Your favorite joke">
+<button onclick="nextPage('p12')">Next</button>
+</div>
+
+<!-- PAGE 12 -->
+<div id="p12" class="page">
+<h2>Why I Love You</h2>
+<div class="task">Tell me 3 reasons why you love me?</div>
+<input type="text" id="a12" placeholder="Write here">
+<button onclick="nextPage('p13')">Next</button>
+</div>
+
+<!-- PAGE 13 -->
+<div id="p13" class="page">
+<h2>Cute Possessiveness</h2>
+<p>You are only mine 😄💕</p>
+<div class="task">Text me: "I belong to Ammu only"</div>
+<input type="text" id="a13" placeholder="Write DONE">
+<button onclick="nextPage('p14')">Next</button>
+</div>
+
+<!-- PAGE 14 -->
+<div id="p14" class="page">
+<h2>Our Future</h2>
+<div class="task">What is your biggest dream for us?</div>
+<input type="text" id="a14" placeholder="Write your dream">
+<button onclick="nextPage('p15')">Next</button>
+</div>
+
+<!-- PAGE 15 -->
+<div id="p15" class="page">
+<h2>Take Care of Yourself</h2>
+<div class="task">Promise me you will: Eat on time, Sleep well, Stay healthy</div>
+<input type="text" id="a15" placeholder="Write DONE">
+<button onclick="nextPage('p16')">Next</button>
+</div>
+
+<!-- PAGE 16 -->
+<div id="p16" class="page">
+<h2>Distance Page</h2>
+<div class="task">Send me a hug emoji 🤗</div>
+<input type="text" id="a16" placeholder="Type emoji">
+<button onclick="nextPage('p17')">Next</button>
+</div>
+
+<!-- PAGE 17 -->
+<div id="p17" class="page">
+<h2>Boyfriend Test</h2>
+<div class="task">Ammu is my _______</div>
+<input type="text" id="a17a" placeholder="Fill blank">
+
+<div class="task">I love Ammu more than ______</div>
+<input type="text" id="a17b" placeholder="Fill blank">
+
+<button onclick="nextPage('p18')">Next</button>
+</div>
+
+<!-- PAGE 18 -->
+<div id="p18" class="page">
+<h2>My Promises</h2>
+<div class="task">Send me one promise from your side.</div>
+<input type="text" id="a18" placeholder="Write promise">
+<button onclick="nextPage('p19')">Next</button>
+</div>
+
+<!-- PAGE 19 -->
+<div id="p19" class="page">
+<h2>Poem For You</h2>
+<div class="task">Write 2 lines for me now!</div>
+<textarea id="a19"></textarea>
+<button onclick="showSummary()">Next</button>
+</div>
+
+<!-- PAGE 20 -->
+<div id="p20" class="page">
+<h2>All Your Lovely Answers 💌</h2>
+
+<div id="summaryBox" style="background:#ffe6ee;padding:15px;border-radius:10px;text-align:left;"></div>
+
+<h3>📸 Please take SCREENSHOT of this page and send to Ammu 💖</h3>
+
+<p>Karthick,<br>
+Thank you for completing all my pages.<br>
+Always remember:<br>
+“I love you in universe,<br>my favorite person forever…”</p>
+
+<div class="task">msg me right now and say: "I LOVE YOU AMMU" 💘</div>
+</div>
+
+<script>
+function nextPage(id){
+var pages = document.getElementsByClassName("page");
+for(var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+document.getElementById(id).classList.add("active");
+}
+
+function showSummary(){
+let s = "<b>Your Answers Summary 💖</b><br><br>";
+
+function val(id){
+let x = document.getElementById(id);
+return x ? x.value : "";
+}
+
+s += "Who loves more: " + val("a1") + "<br>";
+s += "Mini Game: " + val("a2") + "<br>";
+s += "Places together: " + val("a3") + "<br>";
+
+s += "First kiss place: " + val("q1") + "<br>";
+s += "First happy memory: " + val("q2") + "<br>";
+s += "Nickname: " + val("q3") + "<br>";
+s += "Favorite color: " + val("q4") + "<br>";
+
+s += "Mission Page: " + val("a5") + "<br>";
+
+s += "Miss me?: " + val("a6") + "<br>";
+s += "Favorite thing: " + val("a6b") + "<br>";
+s += "Love realized: " + val("a6c") + "<br>";
+
+s += "Dare: " + val("a7") + "<br>";
+
+s += "Compliments: " + val("a8") + "<br>";
+
+s += "Favorite nickname: " + val("a9") + "<br>";
+
+s += "Joke: " + val("a11") + "<br>";
+
+s += "Reasons love: " + val("a12") + "<br>";
+
+s += "Belong message: " + val("a13") + "<br>";
+
+s += "Dream: " + val("a14") + "<br>";
+
+s += "Health promise: " + val("a15") + "<br>";
+
+s += "Hug: " + val("a16") + "<br>";
+
+s += "Fill blank 1: " + val("a17a") + "<br>";
+s += "Fill blank 2: " + val("a17b") + "<br>";
+
+s += "Promise: " + val("a18") + "<br>";
+
+s += "Poem: " + val("a19") + "<br>";
+
+document.getElementById("summaryBox").innerHTML = s;
+
+nextPage("p20");
+}
+</script>
+
+</body>
+</html>
